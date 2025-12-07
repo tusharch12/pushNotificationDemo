@@ -5,15 +5,21 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { StatusBar, StyleSheet, useColorScheme, View, Button, Text } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import { pushNotificationHelper } from './pushNotification';
+
+import React, { useEffect } from 'react';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
+
+  useEffect(() => {
+    pushNotificationHelper.requestPermissions();
+  }, []);
 
   return (
     <SafeAreaProvider>
@@ -27,10 +33,11 @@ function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
+    <View style={[styles.container, { paddingTop: safeAreaInsets.top }]}>
+      <Text style={styles.text}>React Native Push Notification</Text>
+      <Button
+        title="Show Notification with Action"
+        onPress={() => pushNotificationHelper.showNotificationWithAction()}
       />
     </View>
   );
@@ -39,6 +46,12 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  text: {
+    fontSize: 20,
+    marginBottom: 20,
   },
 });
 
